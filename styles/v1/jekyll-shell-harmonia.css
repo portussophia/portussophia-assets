@@ -18,6 +18,30 @@
 .site-header.site-header--harmonia::before {
   content: none !important;
 }
+/* The canonical PNG contains its own seam: a flat #020e1b mat (left 3.3%, right 2.7%,
+   bottom 9%) around a darker, uneven picture. No single header colour can match both.
+   This overlay covers only the mat and eases the picture's outer edge into the header
+   colour; it tracks the square artwork (contain = header height) at every width and
+   stays clear of the wordmark and tagline. Keep its rgb equal to background-color. */
+.site-header.site-header--harmonia::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 1 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  height: 100% !important;
+  aspect-ratio: 1 !important;
+  /* 2px wider than the artwork so subpixel rounding cannot expose a hairline. */
+  box-sizing: content-box !important;
+  padding: 0 1px !important;
+  transform: translateX(-50%) !important;
+  pointer-events: none !important;
+  background:
+    linear-gradient(to right, rgb(0 7 16) 4%, rgb(0 7 16 / .84) 5.5%, rgb(0 7 16 / .5) 7.5%, rgb(0 7 16 / .16) 9.5%, rgb(0 7 16 / 0) 11%),
+    linear-gradient(to left, rgb(0 7 16) 3.4%, rgb(0 7 16 / .84) 4.9%, rgb(0 7 16 / .5) 6.9%, rgb(0 7 16 / .16) 8.9%, rgb(0 7 16 / 0) 10.4%),
+    linear-gradient(to top, rgb(0 7 16) 9.8%, rgb(0 7 16 / .84) 11.2%, rgb(0 7 16 / .5) 13.4%, rgb(0 7 16 / .16) 15.6%, rgb(0 7 16 / 0) 17.2%) !important;
+}
 .site-header--harmonia .harmonia-header-inner {
   position: relative !important;
   z-index: 2 !important;
